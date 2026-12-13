@@ -28,6 +28,28 @@
     <meta name="theme-color" content="#f8f5ee">
   </head>
   <body>
+    <script>
+      // Folded front screen of the foldable iPhone: Safari puts its clock and buttons in a right column
+      // (a wide safe-area-inset-right, nothing on the left, portrait). Then the bottom bar moves into that column.
+      (function () {
+        // The probe stays in the page, sized by the insets. Safari can fill the insets in after the first paint
+        // without a resize event, so a ResizeObserver on the probe re-checks whenever they change.
+        var html = document.documentElement, probe = document.createElement('div')
+        probe.setAttribute('aria-hidden', 'true')
+        probe.style.cssText = 'position:fixed;top:0;left:0;visibility:hidden;pointer-events:none;width:var(--sa-r,env(safe-area-inset-right,0px));height:var(--sa-l,env(safe-area-inset-left,0px))'
+        document.body.appendChild(probe)
+        function check() {
+          var r = probe.offsetWidth, l = probe.offsetHeight
+          html.classList.toggle('side-rail', r >= 60 && l < 1 && innerHeight > innerWidth)
+        }
+        check()
+        if (window.ResizeObserver) new ResizeObserver(check).observe(probe)
+        addEventListener('resize', check)
+        addEventListener('orientationchange', check)
+        addEventListener('pageshow', check)
+        addEventListener('load', check)
+      })()
+    </script>
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>

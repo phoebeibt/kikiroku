@@ -135,7 +135,7 @@
 
 /* ── Toast ───────────────────────────────────────── */
 .kk-toast-region {
-  position: fixed; left: 0; right: 0; z-index: 70; pointer-events: none;
+  position: fixed; left: var(--sa-l); right: var(--sa-r); z-index: 70; pointer-events: none;
   bottom: calc(var(--nav-h) + var(--safe-b) + 14px);
   display: flex; justify-content: center; padding: 0 16px;
 }
@@ -153,3 +153,10 @@
   box-shadow: inset 0 0 0 2px rgba(255, 253, 248, .22);
 }
 .kk-toast__stamp--draft { background: var(--wood); color: var(--brown); }
+
+/* Keep sheets and dialogs clear of side insets (landscape notch, the foldable's Safari column). */
+.kk-overlay--sheet, .kk-overlay--viewer { padding-left: var(--sa-l); padding-right: var(--sa-r); }
+.kk-overlay--dialog { padding-left: calc(24px + var(--sa-l)); padding-right: calc(24px + var(--sa-r)); }
+@media (min-width: 720px) {
+  .kk-overlay--sheet { padding-left: calc(24px + var(--sa-l)); padding-right: calc(24px + var(--sa-r)); }
+}

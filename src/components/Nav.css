@@ -37,7 +37,7 @@
 /* ── Bottom nav (10/07 spec: 72px bar, ≥56px targets, tinted active item + gold dot) ── */
 .kk-bottom-nav {
   position: fixed; left: 0; right: 0; bottom: 0; z-index: 40;
-  padding: 6px 8px calc(8px + var(--safe-b));
+  padding: 6px calc(8px + var(--sa-r)) calc(8px + var(--safe-b)) calc(8px + var(--sa-l));
   background: linear-gradient(180deg, rgba(255, 253, 248, .88), rgba(255, 253, 248, .98)), var(--paper-2);
   -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px);
   box-shadow: 0 -14px 34px rgba(49, 40, 31, .08);
@@ -81,12 +81,15 @@ body:has(.kk-bottom-nav) #root::after { content: ""; display: block; height: cal
 .kk-lang__btn { font-size: 13px; font-weight: 800; }
 
 /* ── Desktop (≥1024px): the bottom bar becomes a left rail (2026-10-21 本人) ──
-   Pages keep their own layout; #root just moves right by the rail width. */
-@media (min-width: 1024px) {
+   Pages keep their own layout; #root just moves right by the rail width.
+   Also any landscape screen ≥761 wide (the foldable opened sideways, 2026-12-14): height is short there,
+   so the rail gives it back to the content. */
+@media (min-width: 1024px), (min-width: 761px) and (orientation: landscape) {
   :root { --nav-h: 0px; --rail-w: 96px; }
   .kk-bottom-nav {
-    top: 0; right: auto; bottom: 0; width: var(--rail-w);
+    top: 0; left: var(--sa-l); right: auto; bottom: 0; width: var(--rail-w);
     padding: calc(20px + env(safe-area-inset-top, 0px)) 10px 20px;
+    overflow-y: auto; overscroll-behavior: contain;
     background: var(--paper-2); box-shadow: 1px 0 0 var(--line);
   }
   .kk-bottom-nav__list,
@@ -101,3 +104,41 @@ body:has(.kk-bottom-nav) #root::after { content: ""; display: block; height: cal
   body:has(.kk-bottom-nav) #root { padding-left: var(--rail-w); }
   body:has(.kk-bottom-nav) #root::after { height: 32px; }
 }
+
+/* Short landscape (the foldable opened sideways): a tighter rail so all five fit. */
+@media (min-width: 761px) and (orientation: landscape) and (max-height: 640px) {
+  .kk-bottom-nav { padding-top: calc(12px + env(safe-area-inset-top, 0px)); padding-bottom: 12px; }
+  .kk-bottom-nav__list { gap: 2px; }
+  .kk-bottom-nav__list > li:has(.kk-bottom-nav__item--record) { margin-bottom: 8px; }
+  .kk-bottom-nav__item { min-height: 56px; }
+}
+
+/* ── Folded front screen (iPhone Duo, 2026-12-14) ──
+   Safari keeps its clock and buttons in a column on the right, which shows up as a wide
+   safe-area-inset-right. html.side-rail (set by the check in index.html) moves the bottom bar into
+   that column, between Safari's buttons, so the content keeps the full height. */
+html.side-rail { --nav-h: 0px; }
+html.side-rail .kk-bottom-nav {
+  top: 0; bottom: 0; left: auto; right: 0; width: var(--sa-r);
+  padding: 0; background: none; box-shadow: none;
+  -webkit-backdrop-filter: none; backdrop-filter: none;
+  pointer-events: none;
+}
+html.side-rail .kk-bottom-nav__list,
+html.side-rail .kk-bottom-nav__list--2 {
+  position: absolute; top: 61%; left: 6px; right: 6px; transform: translateY(-50%);
+  height: auto; max-width: none; padding: 6px 4px;
+  grid-template-columns: minmax(0, 1fr); gap: 2px;
+  border-radius: 16px; background: var(--paper-2); box-shadow: var(--shadow-sm);
+  pointer-events: auto;
+}
+html.side-rail .kk-bottom-nav__item { min-height: 46px; gap: 3px; border-radius: 11px; }
+html.side-rail .kk-bottom-nav__item svg { width: 20px; height: 20px; }
+html.side-rail .kk-bottom-nav__label { font-size: 9px; }
+html.side-rail .kk-bottom-nav__item.is-active::before { top: 50%; left: 2px; transform: translateY(-50%); width: 4px; height: 4px; }
+html.side-rail .kk-bottom-nav__list > li:has(.kk-bottom-nav__item--record) { order: -1; margin-bottom: 4px; }
+html.side-rail .kk-bottom-nav__add { width: 38px; height: 38px; margin-top: 0; border-radius: 12px; border-width: 2px; }
+html.side-rail .kk-bottom-nav__add svg { width: 18px; height: 18px; }
+html.side-rail .kk-bottom-nav__label--add { display: none; }
+html.side-rail body.sheet-open .kk-bottom-nav { transform: translateX(110%); }
+html.side-rail body:has(.kk-bottom-nav) #root::after { height: calc(var(--safe-b) + 24px); }

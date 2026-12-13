@@ -57,7 +57,7 @@
 .kk-brands .kk-chip { cursor: default; }
 .kk-brands ruby rt { font-size: .55em; color: var(--muted); }
 .kk-wdetail__cta {
-  position: fixed; z-index: 35; left: 0; right: 0; bottom: calc(var(--nav-h) + var(--safe-b));
+  position: fixed; z-index: 35; left: var(--sa-l); right: var(--sa-r); bottom: calc(var(--nav-h) + var(--safe-b));
   padding: 10px 16px; background: linear-gradient(to top, var(--paper) 70%, rgba(248, 245, 238, 0));
 }
 .kk-wdetail__cta .kk-btn { width: 100%; max-width: 648px; margin: 0 auto; display: flex; min-height: 48px; font-size: 15px; }
