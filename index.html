@@ -29,15 +29,16 @@
   </head>
   <body>
     <script>
-      // Folded front screen of the foldable iPhone: iOS keeps a column on the right for the clock (and, in Safari,
+      // Folded front screen of the foldable iPhone (portrait or landscape): iOS keeps a column beside the page for the clock (and, in Safari,
       // its buttons). That column is outside the page: innerWidth is narrower than the screen and the safe-area
       // insets stay 0 (measured 2026-12-14: screen 466x678, inner 382). html.side-col then floats the bottom bar
       // so it does not end in a hard edge against that column (Nav.css).
       (function () {
         var html = document.documentElement
         function check() {
-          var sw = Math.min(screen.width, screen.height)
-          html.classList.toggle('side-col', innerHeight > innerWidth && sw < 700 && sw - innerWidth >= 60)
+          // screen.width/height on iOS stay in portrait terms; pick the side that matches the current orientation
+          var short = Math.min(screen.width, screen.height), sw = innerHeight > innerWidth ? short : Math.max(screen.width, screen.height)
+          html.classList.toggle('side-col', short < 700 && sw - innerWidth >= 60)
         }
         check()
         addEventListener('resize', check)

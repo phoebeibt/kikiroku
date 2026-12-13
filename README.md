@@ -129,7 +129,7 @@ src/
     Nav.jsx / Nav.css      底栏（72px、当前页有金点、中央 ＋ 記録）；旧品牌栏已退场（topbar 预设 false）
                            折叠 iPhone（Duo，2026-12-14）：前屏右侧那栏（时钟、Safari 按钮）在页面外、画不进去
                            （实测 screen 466×678、inner 382，safe-area 全 0，Safari 和主屏幕 App 都一样）。
-                           index.html 的检查：竖屏且 screen 短边 <700 且比 innerWidth 宽 ≥60 → html.side-col，
+                           index.html 的检查：screen 短边 <700，且按当前方向的 screen 宽比 innerWidth 宽 ≥60（竖横都算，横屏时栏在左）→ html.side-col，
                            底栏变圆角悬浮卡片。横屏 ≥761 宽用电脑版左侧栏。测试：Playwright 设 screen 466×678、viewport 382×678。
     LangButton.jsx         语言切换：只给访客用（廣場／事典标题列、ログイン）；登录后在プロフ切换
     JapanMap.jsx           日本地图（青绿色阶），プロフ用
