@@ -127,6 +127,9 @@ src/
   App.jsx                  路由；/entry/:id → /journal/:id
   components/
     Nav.jsx / Nav.css      底栏（72px、当前页有金点、中央 ＋ 記録）；旧品牌栏已退场（topbar 预设 false）
+                           折叠 iPhone（Duo，2026-12-14）：前屏 Safari 把时钟和按钮放在右侧一栏（safe-area-inset-right 很宽），
+                           index.html 的检查给 html 加 side-rail，底栏竖排进那一栏；横屏 ≥761 宽用电脑版左侧栏。
+                           检查靠 ResizeObserver 重跑（Safari 首次绘制后才给 inset）。测试：在 :root 覆盖 --sa-r。
     LangButton.jsx         语言切换：只给访客用（廣場／事典标题列、ログイン）；登录后在プロフ切换
     JapanMap.jsx           日本地图（青绿色阶），プロフ用
     ui/Sheet.jsx           所有弹层：Esc 关闭、焦点锁定、打开时隐藏底栏；variant = sheet / dialog / viewer
